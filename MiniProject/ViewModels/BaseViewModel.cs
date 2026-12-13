@@ -17,6 +17,8 @@ namespace MiniProject.ViewModels
             {
                 if(_isLoading == value) return;
                 IsLoading = value;
+                OnPropertyChanged();
+                OnPropertyChanged(nameof(_IsNotLoading));
             }
         }
         public bool _IsNotLoading => !IsLoading;
@@ -27,7 +29,7 @@ namespace MiniProject.ViewModels
             {
                 if(_title == value) return;
                 _title = value;
-
+                OnPropertyChanged();
             }
         }
         public event PropertyChangedEventHandler? PropertyChanged;
