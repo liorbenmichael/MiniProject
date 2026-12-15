@@ -16,12 +16,12 @@ namespace MiniProject.ViewModels
             set
             {
                 if(_isLoading == value) return;
-                IsLoading = value;
+                _isLoading = value;
                 OnPropertyChanged();
-                OnPropertyChanged(nameof(_IsNotLoading));
+                OnPropertyChanged(nameof(IsNotLoading));
             }
         }
-        public bool _IsNotLoading => !IsLoading;
+        public bool IsNotLoading => !IsLoading;
         public string Title
         {
             get => _title;
