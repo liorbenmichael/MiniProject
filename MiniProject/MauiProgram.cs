@@ -19,7 +19,8 @@ namespace MiniProject
 #if DEBUG
     		builder.Logging.AddDebug();
 #endif
-            builder.Services.AddSingleton<DatabaseService>();
+            builder.Services.AddSingleton<IDatabaseService,DatabaseService>();
+            
             return builder.Build();
         }
     }
