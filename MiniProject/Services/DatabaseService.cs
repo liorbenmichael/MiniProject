@@ -58,6 +58,7 @@ namespace MiniProject.Services
                 await _database.InsertAllAsync(categories);
             }
         }
+        //CRUD טבלת משתמשים
         public async Task<int> AddUserAsync(User user)
         {
             await Init();
@@ -98,6 +99,53 @@ namespace MiniProject.Services
                 .OrderBy(u => u.UserName)
                 .ToListAsync();
         }
-
+        //CRUD טבלת קטגוריות
+        public async Task<List<Category>> GetAllCategoriesAsync()
+        {
+            await Init();
+            return await _database!.Table<Category>()
+                .OrderBy(c => c.Name)
+                .ToListAsync();
+        }
+        //CRUD טבלת חפצים
+        public async Task<int> AddItemAsync(Item item)
+        {
+            await Init();
+            return await _database!.InsertAsync(item);
+        }
+        public async Task<List<Item>> GetAvailableItemsAsync()
+        {
+            await Init();
+            return await _database!.Table<Item>()
+                .Where(i => i.Status=="Available")
+                .OrderByDescending(i => i.CreatedAt)
+                .ToListAsync() ;
+        }
+        public async Task<List<Item>> GetAvailableItemsByCategoryAsync(int categoryId)
+        {
+            await Init();
+            return await _database!.Table<Item>()
+                .Where(i => i.Status == "Available" && i.CategoryId == categoryId)
+                .OrderByDescending(i => i.CreatedAt)
+                .ToListAsync();
+        }
+        public async Task<List<Item>> GetItemsByDonorAsync(int donorId)
+        {
+            await Init();
+            return await _database!.Table<Item>()
+                .Where(i => i.DonorId == donorId)
+                .OrderByDescending(i => i.CreatedAt)
+                .ToListAsync();
+        }
+        public async Task<int> UpdateItemAsync(Item item)
+        {
+            await Init();
+            return await _database!.UpdateAsync(item);
+        }
+        public async Task<int> DeleteItemAsync(Item item)
+        {
+            await Init();
+            return await _database!.DeleteAsync(item);
+        }
     }
 }
