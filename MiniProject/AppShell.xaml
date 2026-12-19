@@ -18,6 +18,9 @@
     <ShellContent Title="הרשמה"
                   ContentTemplate="{DataTemplate views:RegisterPage}"
                   Route="RegisterPage"/>
+    <ShellContent Title="הפרטים שלי"
+                  ContentTemplate="{DataTemplate views:UserDetailsPage}"
+                  Route="UserDetailsPage" />
     <MenuItem Text="התנתק"
           Clicked="OnLogoutClicked" />
 
