@@ -15,5 +15,8 @@
     <ShellContent Title="התחברות"
                   ContentTemplate="{DataTemplate views:LoginPage}"
                   Route="LoginPage" />
+    <ShellContent Title="הרשמה"
+                  ContentTemplate="{DataTemplate views:RegisterPage}"
+                  Route="RegisterPage"/>
 
 </Shell>    
