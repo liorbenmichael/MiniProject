@@ -20,5 +20,10 @@ namespace MiniProject.Services
         Task<List<Item>> GetItemsByDonorAsync(int donorId);
         Task<int> UpdateItemAsync(Item item);
         Task<int> DeleteItemAsync(Item item);
+        //שאילתות
+        Task<List<NameCount>> GetItemCountByCategoryAsync();
+        Task<int> GetDeliveredItemsCountAsync();
+        Task<NameCount?> GetTopDonorAsync();
+        Task<double> GetAverageDaysToDeliveryAsync();
     }
 }
