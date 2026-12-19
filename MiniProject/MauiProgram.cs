@@ -1,5 +1,6 @@
 ﻿using Microsoft.Extensions.Logging;
 using MiniProject.Services;
+using MiniProject.Views;
 
 namespace MiniProject
 {
@@ -21,6 +22,8 @@ namespace MiniProject
 #endif
             builder.Services.AddSingleton<IDatabaseService,DatabaseService>();
             builder.Services.AddSingleton<ISessionService, SessionService>();
+            builder.Services.AddTransient<HomePage>();
+            builder.Services.AddTransient<LoginPage>();
 
             return builder.Build();
         }

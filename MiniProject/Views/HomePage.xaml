@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProject.Views.HomePage"
+             Title="דף הבית">
+
+    <VerticalStackLayout Padding="30" Spacing="15" VerticalOptions="Center">
+
+        <Label Text="ברוכים הבאים" Style="{StaticResource PageTitle}" />
+
+        <Label Text="אפליקציה למסירת חפצים – מוסרים מעלים חפצים שהם כבר לא צריכים, ונזקקים מוצאים אותם בקטלוג."
+               FontSize="16"
+               HorizontalTextAlignment="Center" />
+
+        <Label Text="פתחו את התפריט כדי להתחבר או להירשם"
+               Style="{StaticResource FieldLabel}"
+               HorizontalOptions="Center" />
+
+    </VerticalStackLayout>
+</ContentPage>

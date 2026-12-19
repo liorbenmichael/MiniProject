@@ -147,6 +147,7 @@ namespace MiniProject.Services
             await Init();
             return await _database!.DeleteAsync(item);
         }
+        //שאילתות
         public async Task<List<NameCount>> GetItemCountByCategoryAsync()
         {
             await Init();
@@ -187,3 +188,4 @@ namespace MiniProject.Services
             return await _database!.ExecuteScalarAsync<double>(sql, "Delivered");
         }
     }
+}
