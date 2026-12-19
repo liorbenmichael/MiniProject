@@ -33,6 +33,8 @@ namespace MiniProject
             builder.Services.AddTransient<UserDetailsPage>();
             builder.Services.AddTransient<AdminUsersViewModel>();
             builder.Services.AddTransient<AdminUsersPage>();
+            builder.Services.AddTransient<AddItemPage>();
+            builder.Services.AddTransient<AddItemViewModel>();
 
             return builder.Build();
         }

@@ -1,4 +1,5 @@
 ﻿using MiniProject.Services;
+using MiniProject.Views;
 namespace MiniProject
 {
     public partial class AppShell : Shell
@@ -8,6 +9,7 @@ namespace MiniProject
         public AppShell(ISessionService session)
         {
             InitializeComponent();
+            Routing.RegisterRoute(nameof(AddItemPage), typeof(AddItemPage));
             _session = session;
         }
 

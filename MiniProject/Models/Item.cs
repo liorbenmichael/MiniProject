@@ -19,5 +19,7 @@ namespace MiniProject.Models
         [NotNull]
         public string Status { get; set; } = "Available";//Available - Delivered
         public DateTime? DeliveredAt { get; set; }
+        [Ignore]
+        public string CategoryName { get; set; } = string.Empty;
     }
 }

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProject.Views.AddItemPage"
+             Title="העלאת חפץ">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="4">
+
+            <Label Text="העלאת חפץ" Style="{StaticResource PageTitle}" />
+
+            
+            <Label Text="שם החפץ" Style="{StaticResource FieldLabel}" />
+            <Entry Placeholder="לדוגמה: ספה תלת-מושבית"
+                   MaxLength="60"
+                   Text="{Binding ItemTitle}" />
+            
+
+            
+            <Label Text="תיאור (לא חובה)" Style="{StaticResource FieldLabel}" />
+            <Editor Placeholder="מצב החפץ, מידות, איפה לאסוף..."
+                    MaxLength="300"
+                    HeightRequest="100"
+                    Text="{Binding Description}" />
+            
+
+            
+            <Label Text="קטגוריה" Style="{StaticResource FieldLabel}" />
+            <Picker Title="בחר קטגוריה"
+                    ItemDisplayBinding="{Binding Name}"
+                    ItemsSource="{Binding Categories}"                    
+                    SelectedItem="{Binding SelectedCategory}" />
+            
+
+            
+            <Label Style="{StaticResource ErrorLabel}"
+                   Margin="0,12,0,0"
+                   Text="{Binding ErrorMessage}" />
+            
+
+            
+            <Button Text="העלה חפץ"
+                    Margin="0,12,0,0"
+                    Command="{Binding SaveCommand}"
+                    IsEnabled="{Binding IsNotLoading}" />
+            
+
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+            
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
