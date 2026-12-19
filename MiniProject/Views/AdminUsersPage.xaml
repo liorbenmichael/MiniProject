@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProject.Views.AdminUsersPage"
+             x:Name="ThisPage"
+             Title="ניהול משתמשים">
+
+    <Grid RowDefinitions="Auto,Auto,*" Padding="20">
+
+        <Label Grid.Row="0" Text="ניהול משתמשים" Style="{StaticResource PageTitle}" />
+
+        <Label Grid.Row="1"
+               Style="{StaticResource ErrorLabel}"
+               Text="{Binding ErrorMessage}" />
+
+        
+        <CollectionView Grid.Row="2"
+                        ItemsSource="{Binding Users}">
+            
+
+            
+            <CollectionView.EmptyView>
+                <Label Text="אין משתמשים להצגה"
+                       Style="{StaticResource FieldLabel}"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}">
+                        <VerticalStackLayout Spacing="4">
+
+                            <Label FontSize="18" FontAttributes="Bold"
+                                   Text="{Binding UserName}" />
+                            
+
+                            <Label Style="{StaticResource FieldLabel}"
+                                   Text="{Binding Email}" />
+                            
+
+                            <HorizontalStackLayout Spacing="6">
+                                <Label Text="תפקיד:" Style="{StaticResource FieldLabel}" />
+                                <Label Text="{Binding Role, Converter={StaticResource RoleToHebrew}}" />
+                                
+                                <Label Text="|" Style="{StaticResource FieldLabel}" />
+                                <Label Text="סטטוס:" Style="{StaticResource FieldLabel}" />
+                                <Label FontAttributes="Bold"
+                                       Text="{Binding IsBlocked,Converter={StaticResource BlockedToText}}" />
+                                
+                            </HorizontalStackLayout>
+
+                            <HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
+
+                                <Button Text="שנה תפקיד"
+                                        Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ChangeRoleCommand}"
+                                        CommandParameter="{Binding .}" />
+
+                                <Button Text="חסום"
+                                        Style="{StaticResource DangerButton}"
+                                        Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ToggleBlockCommand}"
+                                        CommandParameter="{Binding .}">
+                                    <Button.Triggers>
+                                        <DataTrigger TargetType="Button"
+                                                     Binding="{Binding IsBlocked}"
+                                                     Value="True">
+                                            <Setter Property="Text" Value="בטל חסימה" />
+                                            <Setter Property="BackgroundColor" Value="{StaticResource Primary}" />
+                                        </DataTrigger>
+                                    </Button.Triggers>
+                                </Button>
+
+                            </HorizontalStackLayout>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+    </Grid>
+</ContentPage>

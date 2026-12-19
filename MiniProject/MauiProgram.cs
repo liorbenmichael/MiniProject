@@ -31,6 +31,8 @@ namespace MiniProject
             builder.Services.AddTransient<LoginViewModel>();
             builder.Services.AddTransient<UserDetailsViewModel>();
             builder.Services.AddTransient<UserDetailsPage>();
+            builder.Services.AddTransient<AdminUsersViewModel>();
+            builder.Services.AddTransient<AdminUsersPage>();
 
             return builder.Build();
         }
