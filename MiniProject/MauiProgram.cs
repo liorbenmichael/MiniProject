@@ -23,6 +23,7 @@ namespace MiniProject
 #endif
             builder.Services.AddSingleton<IDatabaseService,DatabaseService>();
             builder.Services.AddSingleton<ISessionService, SessionService>();
+            builder.Services.AddSingleton<AppShell>();
             builder.Services.AddTransient<HomePage>();
             builder.Services.AddTransient<LoginPage>();
             builder.Services.AddTransient<RegisterViewModel>();
