@@ -20,7 +20,8 @@ namespace MiniProject
     		builder.Logging.AddDebug();
 #endif
             builder.Services.AddSingleton<IDatabaseService,DatabaseService>();
-            
+            builder.Services.AddSingleton<ISessionService, SessionService>();
+
             return builder.Build();
         }
     }
