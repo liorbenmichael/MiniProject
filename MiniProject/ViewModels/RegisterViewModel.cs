@@ -106,7 +106,6 @@ namespace MiniProject.ViewModels
             try
             {
                 IsLoading = true;
-                IsLoading = true;
                 if (await _db.IsUserNameTakenAsync(userName))
                 {
                     ErrorMessage = "שם המשתמש תפוס";
@@ -125,6 +124,11 @@ namespace MiniProject.ViewModels
                     Role = SelectedRoleIndex == 0 ? "Donor" : "Receiver"
                 };
                 await _db.AddUserAsync(newUser);
+                UserName = string.Empty;
+                Email = string.Empty;
+                Password = string.Empty;
+                ConfirmPassword = string.Empty;
+                SelectedRoleIndex = -1;
                 await Shell.Current.DisplayAlertAsync("הרשמה הצליחה", "אפשר להתחבר עכשיו", "אישור");
                 await Shell.Current.GoToAsync("//LoginPage");
             }

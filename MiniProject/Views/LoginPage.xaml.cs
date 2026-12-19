@@ -1,9 +1,11 @@
+using MiniProject.ViewModels;
 namespace MiniProject.Views;
 
 public partial class LoginPage : ContentPage
 {
-	public LoginPage()
+	public LoginPage(LoginViewModel vm)
 	{
 		InitializeComponent();
+		BindingContext = vm;
 	}
 }

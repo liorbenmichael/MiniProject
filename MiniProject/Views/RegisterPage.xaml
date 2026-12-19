@@ -15,7 +15,7 @@
                    Text="{Binding UserName}" />
             
 
-            
+             
             <Label Text="מייל" Style="{StaticResource FieldLabel}" />
             <Entry Placeholder="example@mail.com"
                    Keyboard="Email"

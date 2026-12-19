@@ -2,11 +2,50 @@
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.LoginPage"
-             Title="LoginPage">
-    <VerticalStackLayout>
-        <Label 
-            Text="Welcome to .NET MAUI!"
-            VerticalOptions="Center" 
-            HorizontalOptions="Center" />
-    </VerticalStackLayout>
+             Title="התחברות">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30" Spacing="4">
+
+            <Label Text="התחברות" Style="{StaticResource PageTitle}" />
+
+            <!-- שם משתמש -->
+            <Label Text="שם משתמש" Style="{StaticResource FieldLabel}" />
+            <Entry Placeholder="הקלד שם משתמש"
+                   Text="{Binding UserName}" />
+            <!-- לחבר לשם המשתמש -->
+
+            <!-- סיסמה -->
+            <Label Text="סיסמה" Style="{StaticResource FieldLabel}" />
+            <Entry Placeholder="הקלד סיסמה"
+                   IsPassword="True"
+                   Text="{Binding Password}" />
+            <!-- לחבר לסיסמה -->
+
+            <!-- הודעת שגיאה -->
+            <Label Style="{StaticResource ErrorLabel}"
+                   Margin="0,12,0,0"
+                   Text="{Binding ErrorMessage}" />
+            <!-- לחבר להודעת השגיאה -->
+
+            <!-- כפתור התחברות -->
+            <Button Text="התחבר"
+                    Margin="0,12,0,0"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsNotLoading}" />
+            <!-- Command: לפקודת ההתחברות | IsEnabled: לא פעיל בזמן טעינה -->
+
+            <!-- אינדיקטור טעינה -->
+            <ActivityIndicator IsRunning="{Binding IsLoading}"
+                               IsVisible="{Binding IsLoading}" />
+            <!-- שניהם: רק בזמן טעינה -->
+
+            <!-- רמז למשתמש חדש -->
+            <Label Text="אין לך חשבון? אפשר להירשם דרך התפריט"
+                   Style="{StaticResource FieldLabel}"
+                   HorizontalOptions="Center"
+                   Margin="0,20,0,0" />
+
+        </VerticalStackLayout>
+    </ScrollView>
 </ContentPage>
