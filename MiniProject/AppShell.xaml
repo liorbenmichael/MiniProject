@@ -29,6 +29,9 @@
     <ShellContent Title="החפצים שלי"
                   ContentTemplate="{DataTemplate views:MyItemsPage}"
                   Route="MyItemsPage" />
+    <ShellContent Title="דשבורד"
+                  ContentTemplate="{DataTemplate views:DashboardPage}"
+                  Route="DashboardPage" />
     <MenuItem Text="התנתק"
           Clicked="OnLogoutClicked" />
 

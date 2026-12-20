@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProject.Views.DashboardPage"
+             Title="דשבורד">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="20" Spacing="6">
+
+            <Label Text="דשבורד העמותה" Style="{StaticResource PageTitle}" />
+
+            <Label Style="{StaticResource ErrorLabel}"
+                   Text="{Binding ErrorMessage}" />
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout>
+                    <Label Text="חפצים שנמסרו" Style="{StaticResource FieldLabel}" />
+                    <Label FontSize="32" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           Text="{Binding DeliveredCount}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout>
+                    <Label Text="זמן ממוצע עד מסירה" Style="{StaticResource FieldLabel}" />
+                    <Label FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           Text="{Binding AverageDaysText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource CardBorder}">
+                <VerticalStackLayout>
+                    <Label Text="המוסר המוביל" Style="{StaticResource FieldLabel}" />
+                    <Label FontSize="24" FontAttributes="Bold"
+                           TextColor="{StaticResource Primary}"
+                           Text="{Binding TopDonorText}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Label Text="חפצים לפי קטגוריה"
+                   FontSize="18" FontAttributes="Bold"
+                   Margin="0,16,0,4" />
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding CategoryCounts}">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource CardBorder}">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Grid.Column="0"
+                                       Text="{Binding Name}" />
+                                <Label Grid.Column="1"
+                                       FontAttributes="Bold"
+                                       Text="{Binding Count}" />
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>
