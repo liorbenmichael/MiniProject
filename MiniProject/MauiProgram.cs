@@ -37,6 +37,8 @@ namespace MiniProject
             builder.Services.AddTransient<AddItemViewModel>();
             builder.Services.AddTransient<MyItemsViewModel>();
             builder.Services.AddTransient<MyItemsPage>();
+            builder.Services.AddTransient<CatalogViewModel>();
+            builder.Services.AddTransient<CatalogPage>();
 
 
             return builder.Build();

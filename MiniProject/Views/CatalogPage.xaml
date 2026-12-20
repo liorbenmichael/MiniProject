@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MiniProject.Views.CatalogPage"
+             Title="קטלוג חפצים">
+
+    <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="20">
+
+        <Label Grid.Row="0" Text="קטלוג חפצים" Style="{StaticResource PageTitle}" />
+
+        <Picker Grid.Row="1"
+                Title="סינון לפי קטגוריה"
+                ItemDisplayBinding="{Binding Name}"
+                ItemsSource="{Binding Categories}"                                    
+                SelectedItem="{Binding SelectedCategory}" />
+
+        <Label Grid.Row="2"
+               Style="{StaticResource FieldLabel}"
+               Margin="0,4,0,8"
+               Text="{Binding ResultText}" />
+
+        <CollectionView Grid.Row="3"
+                        ItemsSource="{Binding Items}">
+
+            <CollectionView.EmptyView>
+                <Label Text="אין חפצים זמינים כרגע"
+                       Style="{StaticResource FieldLabel}"
+                       HorizontalOptions="Center" />
+            </CollectionView.EmptyView>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Style="{StaticResource CardBorder}">
+                        <VerticalStackLayout Spacing="4">
+
+                            <Label FontSize="18" FontAttributes="Bold"
+                                   Text="{Binding Title}" />
+
+                            <Label TextColor="{StaticResource Primary}"
+                                   Text="{Binding CategoryName}" />
+
+                            <Label Text="{Binding Description}" />
+
+                            <Button Text="בקש חפץ (בקרוב)"
+                                    IsEnabled="False"
+                                    Margin="0,8,0,0" />
+
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

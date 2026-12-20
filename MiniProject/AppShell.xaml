@@ -11,7 +11,9 @@
     <ShellContent Title="דף הבית"
                   ContentTemplate="{DataTemplate views:HomePage}"
                   Route="HomePage" />
-
+    <ShellContent Title="קטלוג חפצים"
+                  ContentTemplate="{DataTemplate views:CatalogPage}"
+                  Route="CatalogPage"/>
     <ShellContent Title="התחברות"
                   ContentTemplate="{DataTemplate views:LoginPage}"
                   Route="LoginPage" />
