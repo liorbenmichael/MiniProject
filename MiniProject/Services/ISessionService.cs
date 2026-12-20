@@ -12,5 +12,6 @@ namespace MiniProject.Services
 
         void Login(User user);
         void Logout();
+        event Action? SessionChanged;
     }
 }

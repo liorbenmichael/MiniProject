@@ -17,11 +17,14 @@ namespace MiniProject.Services
         public void Login(User user)
         {
             CurrentUser = user;
+            SessionChanged?.Invoke();
         }
 
         public void Logout()
         {
             CurrentUser = null;
+            SessionChanged?.Invoke();
         }
+        public event Action? SessionChanged;
     }
 }
