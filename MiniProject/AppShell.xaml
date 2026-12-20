@@ -22,8 +22,11 @@
                   ContentTemplate="{DataTemplate views:UserDetailsPage}"
                   Route="UserDetailsPage" />
     <ShellContent Title="ניהול משתמשים"
-              ContentTemplate="{DataTemplate views:AdminUsersPage}"
-              Route="AdminUsersPage" />
+                  ContentTemplate="{DataTemplate views:AdminUsersPage}"
+                  Route="AdminUsersPage" />
+    <ShellContent Title="החפצים שלי"
+                  ContentTemplate="{DataTemplate views:MyItemsPage}"
+                  Route="MyItemsPage" />
     <MenuItem Text="התנתק"
           Clicked="OnLogoutClicked" />
 
