@@ -24,10 +24,11 @@ namespace MiniProject
         private void UpdateMenu()
         {
             bool loggedIn = _session.IsLoggedIn;
-
+//תפריטי הרשמה וחיבור מוצגים רק כשאין משתמש מחובר
             LoginItem.FlyoutItemIsVisible = !loggedIn;
             RegisterItem.FlyoutItemIsVisible = !loggedIn;
 
+            
             UserDetailsItem.FlyoutItemIsVisible = loggedIn;
             Shell.SetFlyoutItemIsVisible(LogoutItem, loggedIn);
 
