@@ -1,4 +1,6 @@
-﻿using System.Collections.ObjectModel;
+﻿// ViewModel של מסך קטלוג החפצים.
+// מציג את החפצים הזמינים עם אפשרות סינון לפי קטגוריה.
+using System.Collections.ObjectModel;
 using MiniProject.Models;
 using MiniProject.Services;
 
@@ -6,10 +8,13 @@ namespace MiniProject.ViewModels
 {
     public class CatalogViewModel : BaseViewModel
     {
+        // שירות מסד הנתונים
         private readonly IDatabaseService _db;
 
+        // רשימת הקטגוריות לסינון (כולל "כל הקטגוריות")
         public ObservableCollection<Category> Categories { get; } = new();
 
+        // הקטגוריה שנבחרה – כל שינוי טוען מחדש את החפצים
         private Category? _selectedCategory;
         public Category? SelectedCategory
         {
@@ -25,8 +30,10 @@ namespace MiniProject.ViewModels
             }
         }
 
+        // החפצים שמוצגים ברשימה
         public ObservableCollection<Item> Items { get; } = new();
 
+        // טקסט עם מספר התוצאות
         private string _resultText = string.Empty;
         public string ResultText
         {
@@ -34,6 +41,7 @@ namespace MiniProject.ViewModels
             set { _resultText = value; OnPropertyChanged(); }
         }
 
+        // בנאי: שמירת השירות והגדרת כותרת
         public CatalogViewModel(IDatabaseService db)
         {
             _db = db;
@@ -45,6 +53,7 @@ namespace MiniProject.ViewModels
         {
             List<Category> list = await _db.GetAllCategoriesAsync();
 
+            // מילוי הקטגוריות, עם אפשרות "כל הקטגוריות" (Id = 0) בראש
             Categories.Clear();
             Categories.Add(new Category { Id = 0, Name = "כל הקטגוריות" });
             foreach (Category c in list)
@@ -61,12 +70,14 @@ namespace MiniProject.ViewModels
             {
                 IsLoading = true;
 
+                // שליפה מה-DB: כל החפצים או לפי קטגוריה
                 List<Item> items;
                 if (SelectedCategory == null || SelectedCategory.Id == 0)
                     items = await _db.GetAvailableItemsAsync();
                 else
                     items = await _db.GetAvailableItemsByCategoryAsync(SelectedCategory.Id);
 
+                // מילוי הרשימה והשלמת שם הקטגוריה לתצוגה
                 Items.Clear();
                 foreach (Item item in items)
                 {
@@ -74,6 +85,7 @@ namespace MiniProject.ViewModels
                     Items.Add(item);
                 }
 
+                // עדכון טקסט מספר התוצאות
                 ResultText = items.Count > 0 ? $"נמצאו {items.Count} חפצים" : string.Empty;
             }
             finally

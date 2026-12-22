@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך ניהול משתמשים (לעמותה): רשימת כל המשתמשים עם חסימה ושינוי תפקיד -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.AdminUsersPage"
@@ -7,18 +8,22 @@
 
     <Grid RowDefinitions="Auto,Auto,*" Padding="20">
 
+        <!-- כותרת המסך -->
         <Label Grid.Row="0" Text="ניהול משתמשים" Style="{StaticResource PageTitle}" />
 
+        <!-- הודעת שגיאה -->
         <Label Grid.Row="1"
                Style="{StaticResource ErrorLabel}"
                Text="{Binding ErrorMessage}" />
 
         
+        <!-- רשימת המשתמשים -->
         <CollectionView Grid.Row="2"
                         ItemsSource="{Binding Users}">
             
 
             
+            <!-- מה שמוצג כשאין משתמשים -->
             <CollectionView.EmptyView>
                 <Label Text="אין משתמשים להצגה"
                        Style="{StaticResource FieldLabel}"
@@ -26,19 +31,23 @@
             </CollectionView.EmptyView>
 
             
+            <!-- כרטיס של משתמש בודד -->
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Style="{StaticResource CardBorder}">
                         <VerticalStackLayout Spacing="4">
 
+                            <!-- שם משתמש -->
                             <Label FontSize="18" FontAttributes="Bold"
                                    Text="{Binding UserName}" />
                             
 
+                            <!-- מייל -->
                             <Label Style="{StaticResource FieldLabel}"
                                    Text="{Binding Email}" />
                             
 
+                            <!-- תפקיד וסטטוס (מתורגמים לעברית בעזרת ממירים) -->
                             <HorizontalStackLayout Spacing="6">
                                 <Label Text="תפקיד:" Style="{StaticResource FieldLabel}" />
                                 <Label Text="{Binding Role, Converter={StaticResource RoleToHebrew}}" />
@@ -50,12 +59,15 @@
                                 
                             </HorizontalStackLayout>
 
+                            <!-- כפתורי פעולה; הפקודות נלקחות מה-ViewModel של הדף דרך ThisPage -->
                             <HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
 
+                                <!-- שינוי תפקיד -->
                                 <Button Text="שנה תפקיד"
                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ChangeRoleCommand}"
                                         CommandParameter="{Binding .}" />
 
+                                <!-- חסימה / ביטול חסימה – הטקסט והצבע משתנים לפי IsBlocked -->
                                 <Button Text="חסום"
                                         Style="{StaticResource DangerButton}"
                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.ToggleBlockCommand}"

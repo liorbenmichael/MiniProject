@@ -1,4 +1,6 @@
-﻿using Microsoft.Extensions.Logging;
+﻿// נקודת ההתחלה של האפליקציה: בניית ה-MauiApp והגדרת פונטים.
+// כאן גם נרשמים כל השירותים, ה-ViewModels והדפים ב-Dependency Injection.
+using Microsoft.Extensions.Logging;
 using MiniProject.Services;
 using MiniProject.Views;
 using MiniProject.ViewModels;
@@ -8,9 +10,11 @@ namespace MiniProject
 {
     public static class MauiProgram
     {
+        // יוצרת ומגדירה את האפליקציה ומחזירה אותה מוכנה להרצה
         public static MauiApp CreateMauiApp()
         {
             var builder = MauiApp.CreateBuilder();
+            // הגדרת מחלקת האפליקציה והפונטים
             builder
                 .UseMauiApp<App>()
                 .ConfigureFonts(fonts =>
@@ -19,6 +23,7 @@ namespace MiniProject
                     fonts.AddFont("OpenSans-Semibold.ttf", "OpenSansSemibold");
                 });
 
+            // לוגים לחלון ה-Debug רק במצב פיתוח
 #if DEBUG
             builder.Logging.AddDebug();
 #endif
@@ -32,6 +37,7 @@ namespace MiniProject
 
                     // ===== ViewModels – Transient: מופע חדש בכל כניסה למסך =====
 
+        // רושמת את כל ה-ViewModels
         public static MauiAppBuilder RegisterViewModels(this MauiAppBuilder builder)
         {
             builder.Services.AddTransient<RegisterViewModel>();
@@ -46,6 +52,7 @@ namespace MiniProject
         }
         // ===== Views – הדפים + ה-Shell =====
 
+        // רושמת את כל הדפים; ה-Shell נרשם כ-Singleton כדי שיהיה אחד בלבד
         public static MauiAppBuilder RegisterViews(this MauiAppBuilder builder)
         {
             builder.Services.AddTransient<HomePage>();
@@ -62,6 +69,7 @@ namespace MiniProject
         }
         // ===== שירותים – Singleton: מופע אחד לכל האפליקציה =====
 
+        // רושמת את שירות מסד הנתונים ושירות החיבור (Session)
         public static MauiAppBuilder RegisterServices(this MauiAppBuilder builder)
         {
             builder.Services.AddSingleton<IDatabaseService, DatabaseService>();

@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך הדשבורד (לעמותה): כרטיסי סטטיסטיקה ורשימת כמות חפצים לפי קטגוריה -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.DashboardPage"
@@ -7,11 +8,14 @@
     <ScrollView>
         <VerticalStackLayout Padding="20" Spacing="6">
 
+            <!-- כותרת המסך -->
             <Label Text="דשבורד העמותה" Style="{StaticResource PageTitle}" />
 
+            <!-- הודעת שגיאה (למשל אין הרשאה) -->
             <Label Style="{StaticResource ErrorLabel}"
                    Text="{Binding ErrorMessage}" />
 
+            <!-- כרטיס: מספר החפצים שנמסרו -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout>
                     <Label Text="חפצים שנמסרו" Style="{StaticResource FieldLabel}" />
@@ -21,6 +25,7 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- כרטיס: זמן ממוצע עד מסירה -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout>
                     <Label Text="זמן ממוצע עד מסירה" Style="{StaticResource FieldLabel}" />
@@ -30,6 +35,7 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- כרטיס: התורם המוביל -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout>
                     <Label Text="המוסר המוביל" Style="{StaticResource FieldLabel}" />
@@ -39,10 +45,12 @@
                 </VerticalStackLayout>
             </Border>
 
+            <!-- כותרת אזור הקטגוריות -->
             <Label Text="חפצים לפי קטגוריה"
                    FontSize="18" FontAttributes="Bold"
                    Margin="0,16,0,4" />
 
+            <!-- רשימת הקטגוריות עם כמות החפצים בכל אחת -->
             <VerticalStackLayout BindableLayout.ItemsSource="{Binding CategoryCounts}">
                 <BindableLayout.ItemTemplate>
                     <DataTemplate>

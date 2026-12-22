@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך קטלוג החפצים: רשימת החפצים הזמינים עם סינון לפי קטגוריה -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.CatalogPage"
@@ -6,41 +7,51 @@
 
     <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="20">
 
+        <!-- כותרת המסך -->
         <Label Grid.Row="0" Text="קטלוג חפצים" Style="{StaticResource PageTitle}" />
 
+        <!-- סינון לפי קטגוריה -->
         <Picker Grid.Row="1"
                 Title="סינון לפי קטגוריה"
                 ItemDisplayBinding="{Binding Name}"
                 ItemsSource="{Binding Categories}"                                    
                 SelectedItem="{Binding SelectedCategory}" />
 
+        <!-- מספר התוצאות -->
         <Label Grid.Row="2"
                Style="{StaticResource FieldLabel}"
                Margin="0,4,0,8"
                Text="{Binding ResultText}" />
 
+        <!-- רשימת החפצים -->
         <CollectionView Grid.Row="3"
                         ItemsSource="{Binding Items}">
 
+            <!-- מה שמוצג כשאין חפצים -->
             <CollectionView.EmptyView>
                 <Label Text="אין חפצים זמינים כרגע"
                        Style="{StaticResource FieldLabel}"
                        HorizontalOptions="Center" />
             </CollectionView.EmptyView>
 
+            <!-- כרטיס של חפץ בודד -->
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Style="{StaticResource CardBorder}">
                         <VerticalStackLayout Spacing="4">
 
+                            <!-- שם החפץ -->
                             <Label FontSize="18" FontAttributes="Bold"
                                    Text="{Binding Title}" />
 
+                            <!-- קטגוריה -->
                             <Label TextColor="{StaticResource Primary}"
                                    Text="{Binding CategoryName}" />
 
+                            <!-- תיאור -->
                             <Label Text="{Binding Description}" />
 
+                            <!-- כפתור בקשה – עדיין לא פעיל -->
                             <Button Text="בקש חפץ (בקרוב)"
                                     IsEnabled="False"
                                     Margin="0,8,0,0" />

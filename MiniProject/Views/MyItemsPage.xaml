@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך "החפצים שלי" (לתורם): רשימת החפצים שהעלה, עם סימון כנמסר ומחיקה -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.MyItemsPage"
@@ -7,39 +8,49 @@
 
     <Grid RowDefinitions="Auto,Auto,Auto,*" Padding="20">
 
+        <!-- כותרת המסך -->
         <Label Grid.Row="0" Text="החפצים שלי" Style="{StaticResource PageTitle}" />
 
+        <!-- כפתור מעבר להוספת חפץ -->
         <Button Grid.Row="1"
                 Text="+ הוסף חפץ"
                 Margin="0,0,0,8"
                 Command="{Binding AddItemCommand}" />
 
+        <!-- הודעת שגיאה -->
         <Label Grid.Row="2"
                Style="{StaticResource ErrorLabel}"
                Text="{Binding ErrorMessage}" />
 
+        <!-- רשימת החפצים של התורם -->
         <CollectionView Grid.Row="3"
                         ItemsSource="{Binding Items}">
 
+            <!-- מה שמוצג כשאין חפצים -->
             <CollectionView.EmptyView>
                 <Label Text="עוד לא העלית חפצים"
                        Style="{StaticResource FieldLabel}"
                        HorizontalOptions="Center" />
             </CollectionView.EmptyView>
 
+            <!-- כרטיס של חפץ בודד -->
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Border Style="{StaticResource CardBorder}">
                         <VerticalStackLayout Spacing="4">
 
+                            <!-- שם החפץ -->
                             <Label FontSize="18" FontAttributes="Bold"
                                    Text="{Binding Title}" />
 
+                            <!-- קטגוריה -->
                             <Label Style="{StaticResource FieldLabel}"
                                    Text="{Binding CategoryName}" />
 
+                            <!-- תיאור -->
                             <Label Text="{Binding Description}" />
 
+                            <!-- סטטוס: "זמין" כברירת מחדל, "נמסר" כשהחפץ נמסר; הצבע נקבע בממיר -->
                             <Label Text="זמין"
                                    FontAttributes="Bold"
                                    TextColor="{Binding Status, Converter={StaticResource StatusToColor}}">
@@ -52,8 +63,10 @@
                                 </Label.Triggers>
                             </Label>
 
+                            <!-- כפתורי פעולה; הפקודות נלקחות מה-ViewModel של הדף דרך ThisPage -->
                             <HorizontalStackLayout Spacing="10" Margin="0,8,0,0">
 
+                                <!-- סימון כנמסר – מוסתר אם החפץ כבר נמסר -->
                                 <Button Text="סמן כנמסר"
                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.MarkDeliveredCommand}"
                                         CommandParameter="{Binding .}">
@@ -66,6 +79,7 @@
                                     </Button.Triggers>
                                 </Button>
 
+                                <!-- מחיקת החפץ -->
                                 <Button Text="מחק"
                                         Style="{StaticResource DangerButton}"
                                         Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.DeleteCommand}"

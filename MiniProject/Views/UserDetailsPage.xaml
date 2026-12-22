@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך "הפרטים שלי": הצגת פרטי המשתמש, עדכון מייל ושינוי סיסמה -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.UserDetailsPage"
@@ -7,9 +8,11 @@
     <ScrollView>
         <VerticalStackLayout Padding="30" Spacing="4">
 
+            <!-- כותרת המסך -->
             <Label Text="הפרטים שלי" Style="{StaticResource PageTitle}" />
 
             
+            <!-- כרטיס פרטים קבועים: שם משתמש ותפקיד (לקריאה בלבד) -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="שם משתמש" Style="{StaticResource FieldLabel}" />
@@ -25,6 +28,7 @@
             </Border>
 
             
+            <!-- כרטיס עדכון מייל -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="מייל" Style="{StaticResource FieldLabel}" />
@@ -41,6 +45,7 @@
             </Border>
 
             
+            <!-- כרטיס שינוי סיסמה -->
             <Border Style="{StaticResource CardBorder}">
                 <VerticalStackLayout Spacing="4">
                     <Label Text="סיסמה נוכחית" Style="{StaticResource FieldLabel}" />
@@ -68,11 +73,13 @@
             </Border>
 
             
+            <!-- הודעת שגיאה -->
             <Label Style="{StaticResource ErrorLabel}"
                    Margin="0,12,0,0"
                    Text="{Binding ErrorMessage}" />
             
 
+            <!-- הודעת הצלחה -->
             <Label FontSize="13"
                    TextColor="{StaticResource AvailableColor}"
                    HorizontalOptions="Center"

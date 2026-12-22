@@ -1,4 +1,5 @@
 <?xml version="1.0" encoding="utf-8" ?>
+<!-- מסך ההתחברות: שם משתמש, סיסמה וכפתור התחברות -->
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="MiniProject.Views.LoginPage"
@@ -7,15 +8,18 @@
     <ScrollView>
         <VerticalStackLayout Padding="30" Spacing="4">
 
+            <!-- כותרת המסך -->
             <Label Text="התחברות" Style="{StaticResource PageTitle}" />
 
             
+            <!-- שדה שם משתמש -->
             <Label Text="שם משתמש" Style="{StaticResource FieldLabel}" />
             <Entry Placeholder="הקלד שם משתמש"
                    Text="{Binding UserName}" />
             
 
             
+            <!-- שדה סיסמה (מוסתר) -->
             <Label Text="סיסמה" Style="{StaticResource FieldLabel}" />
             <Entry Placeholder="הקלד סיסמה"
                    IsPassword="True"
@@ -23,12 +27,14 @@
             
 
             
+            <!-- הודעת שגיאה -->
             <Label Style="{StaticResource ErrorLabel}"
                    Margin="0,12,0,0"
                    Text="{Binding ErrorMessage}" />
             
 
             
+            <!-- כפתור התחברות (מושבת בזמן טעינה) -->
             <Button Text="התחבר"
                     Margin="0,12,0,0"
                     Command="{Binding LoginCommand}"
@@ -36,11 +42,13 @@
             
 
             
+            <!-- אינדיקטור טעינה -->
             <ActivityIndicator IsRunning="{Binding IsLoading}"
                                IsVisible="{Binding IsLoading}" />
             
 
             
+            <!-- הפניה להרשמה -->
             <Label Text="אין לך חשבון? אפשר להירשם דרך התפריט"
                    Style="{StaticResource FieldLabel}"
                    HorizontalOptions="Center"
